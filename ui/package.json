@@ -1,0 +1,9 @@
+{
+  "name": "eegeval-report-ui",
+  "private": true,
+  "type": "module",
+  "description": "Static report UI for eegeval. No build step and no dependencies.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

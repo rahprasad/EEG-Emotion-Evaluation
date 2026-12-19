@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="An evaluation report on leakage in EEG decoding: the same models under stricter and stricter train/test splits.">
+  <title>How much of the accuracy is real? EEG decoding evaluation report</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/charts.css">
+  <link rel="stylesheet" href="styles/study.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the report</a>
+
+  <header class="masthead">
+    <p class="masthead__mark"><span class="masthead__name">eegeval</span> evaluation report</p>
+    <nav class="masthead__nav" aria-label="Sections">
+      <a href="#study">Study</a>
+      <a href="#splits">Splits</a>
+      <a href="#results">Results</a>
+      <a href="#scalp">Scalp</a>
+      <a href="#guards">Guards</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <p class="masthead__date">Data exported <time id="generated">…</time></p>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__copy">
+        <p class="kicker">EEG decoding, measured honestly</p>
+        <h1 id="hero-heading">How much of the accuracy is real?</h1>
+        <p class="lede">
+          A program is given a recording of someone's brain activity and has to say what
+          they were feeling or doing. How well it scores depends on how it is examined.
+          This report gives the same programs stricter and stricter exams and shows how
+          much of the score is left.
+        </p>
+        <div class="stat-row" id="hero-stats" aria-live="polite"></div>
+      </div>
+      <figure class="hero__visual">
+        <div class="pulse-card">
+          <canvas id="hero-map" class="topomap" width="520" height="530" role="img"
+                  aria-label="Electrodes on a head seen from above, glowing where a brain rhythm is stronger or weaker than usual, replayed from a held-out person"></canvas>
+          <p class="pulse-legend" aria-hidden="true">
+            <span>weaker</span><span class="pulse-legend__bar"></span><span>stronger than usual</span>
+            <span class="pulse-legend__ring"></span><span>large change</span>
+          </p>
+        </div>
+        <figcaption id="hero-caption">Loading the replay…</figcaption>
+      </figure>
+    </section>
+
+    <section class="band band--study" id="study" aria-labelledby="study-heading">
+      <header class="band__head">
+        <p class="kicker">The study</p>
+        <h2 id="study-heading">A claim, a test, the data, the result</h2>
+        <p class="band__intro">Read this part first. Everything after it is detail.</p>
+      </header>
+      <ol class="steps" role="list">
+        <li class="step">
+          <header class="step__head">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>What was given</h3>
+            <p>The claim and the models</p>
+          </header>
+          <div class="step__body">
+            <p>
+              <strong>The claim.</strong> Papers report that a program can read what a person
+              feels from EEG, the electrical signal recorded at the scalp. This report does
+              not re-run one paper. It tests a habit many of them share: the exam is made
+              from the same people, and usually the same film clips, that the program
+              studied. The two emotion recordings used here each came with a published score.
+            </p>
+            <div id="study-published"></div>
+            <p class="hypothesis">
+              <span class="hypothesis__tag">Hypothesis</span>
+              Much of that score is the program recognising the recording, the person or
+              the film clip, and not the emotion. If so, the score will fall as the exam
+              gets stricter, and fall to guessing when the exam is a new person watching
+              clips the program never studied.
+            </p>
+            <p>
+              <strong>The models.</strong> Standard ones, taken as given. They are not the
+              models from those two papers. None was designed or tuned for this report,
+              and each runs with the same settings under every exam.
+            </p>
+            <ul class="model-list" id="study-models"></ul>
+          </div>
+        </li>
+        <li class="step">
+          <header class="step__head">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>What we test</h3>
+            <p>The exam rule, and nothing else</p>
+          </header>
+          <div class="step__body">
+            <p>
+              Same model, same recordings, same code. The only thing that changes is the
+              rule for which slices are studied and which are on the exam. Three shortcuts
+              can make an exam too easy: the same viewing of a clip on both sides, the same
+              person on both sides, or the same clip on both sides. Each rule closes one more.
+            </p>
+            <div id="study-ladder"></div>
+            <p class="step__aside">
+              Two more rules sit beside these four: a one-person version, and a control
+              for the last row that keeps the amount of study material equal. Both are
+              under <a href="#splits">Splits</a>.
+            </p>
+          </div>
+        </li>
+        <li class="step">
+          <header class="step__head">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>The data</h3>
+            <p>What it was run on</p>
+          </header>
+          <div class="step__body" id="study-data"></div>
+        </li>
+        <li class="step step--result">
+          <header class="step__head">
+            <span class="step__num" aria-hidden="true">4</span>
+            <h3>The result</h3>
+            <p>What was left of the score</p>
+          </header>
+          <div class="step__body">
+            <p>
+              Each cell is the range across the models. Guessing means always giving the
+              most common answer. A cell marked "at guessing" means no model scored above
+              than that.
+            </p>
+            <div id="study-results"></div>
+            <p class="step__aside">
+              The last column is the shuffled score minus the new-person score. The
+              new-clips column is compared with its own control, shown under it, and not
+              with the column to its left. Every model and split is under
+              <a href="#results">Results</a>; what this does not show is under
+              <a href="#limits">Limits</a>.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="band" id="splits" aria-labelledby="splits-heading">
+      <header class="band__head">
+        <p class="kicker">01 · What was tested</p>
+        <h2 id="splits-heading">The split is the experiment</h2>
+        <p class="band__intro">
+          Same data, same model, same code. The only thing that changes is which trials
+          the model may see before it is tested. Below, six people each watch six clips.
+          A square is one block (one person, one clip) and a tick is one trial.
+        </p>
+      </header>
+      <div class="explorer">
+        <div class="explorer__list" id="protocol-list" role="tablist" aria-label="Protocol" aria-orientation="vertical"></div>
+        <div class="explorer__stage" id="protocol-stage" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <section class="band band--results" id="results" aria-labelledby="results-heading">
+      <header class="band__head">
+        <p class="kicker">02 · Results</p>
+        <h2 id="results-heading">Every model under every split</h2>
+        <p class="band__intro">
+          Accuracy is pooled over folds. Chance is the majority-class rate, not one over
+          the number of classes. Nothing was tuned per split.
+        </p>
+      </header>
+      <div class="filter-row" id="dataset-tabs" role="tablist" aria-label="Dataset"></div>
+      <div id="results-body" role="tabpanel" tabindex="0"></div>
+    </section>
+
+    <section class="band band--scalp" id="scalp" aria-labelledby="scalp-heading">
+      <header class="band__head">
+        <p class="kicker">03 · The recording</p>
+        <h2 id="scalp-heading">What the electrodes saw</h2>
+        <p class="band__intro">
+          Real data from the PhysioNet motor imagery set. The view is from above, nose
+          at the top.
+        </p>
+      </header>
+      <aside class="callout" aria-label="What this map can and cannot show">
+        <p class="callout__title">These are electrodes, not neurons</p>
+        <p>
+          EEG cannot show which neurons fired. Each of the 64 electrodes picks up the
+          summed activity of millions of cells, blurred by the skull. The map shows
+          where on the scalp a rhythm was stronger or weaker, and the colour between
+          electrodes is a smooth fill, not a measurement.
+        </p>
+      </aside>
+      <div class="scalp" id="scalp-body"></div>
+    </section>
+
+    <section class="band" id="guards" aria-labelledby="guards-heading">
+      <header class="band__head">
+        <p class="kicker">04 · Guards</p>
+        <h2 id="guards-heading">A split that leaks stops the run</h2>
+        <p class="band__intro">
+          Every fold passes through two checks before a model sees it. They raise an
+          error instead of printing a warning. The tests below prove they fire.
+        </p>
+      </header>
+      <div class="guards">
+        <article class="guard">
+          <h3>Leakage guard</h3>
+          <p>
+            No trial, no block and, where the protocol says so, no person and no
+            stimulus may appear on both sides of a fold. Only the naive split is
+            allowed through, flagged as leaky, so its inflation can be measured.
+          </p>
+        </article>
+        <article class="guard">
+          <h3>Class coverage guard</h3>
+          <p>
+            A test set may not contain a class the training set never saw. This came
+            from a real bug: holding out a person's last clips, when clips are sorted
+            by emotion, left whole emotions out of training.
+          </p>
+        </article>
+      </div>
+      <div id="tests-body"></div>
+    </section>
+
+    <section class="band band--limits" id="limits" aria-labelledby="limits-heading">
+      <header class="band__head">
+        <p class="kicker">05 · Limits</p>
+        <h2 id="limits-heading">What this does not claim</h2>
+      </header>
+      <ul class="limits">
+        <li><strong>The real emotion recordings are third-party copies.</strong> The DREAMER and FACED tabs marked "real, copy" use repackaged versions found on Hugging Face, not the official releases, which are still waiting on access. The copies were filtered and cut by other people, carry no artifact removal, and their licences are not stated clearly. Each tab says what its copy is missing.</li>
+        <li><strong>On real emotion recordings the baselines barely beat guessing.</strong> These are two untuned classical models. A score at chance for a new person says these models did not find a signal that carries across people. It does not say no such signal exists.</li>
+        <li><strong>DREAMER's clips are recovered, not recorded.</strong> That copy does not say which clip a window came from. The 18 clips are rebuilt from the order of the windows, and the loader refuses the file if that layout does not hold. Presentation order is unknown, so the within-subject split there is not a true earlier-against-later test.</li>
+        <li><strong>The "DREAMER design" tabs are a simulation.</strong> They borrow DREAMER's published design: the number of people, clips and electrodes, the sampling rate and the rating scale. Every sample of signal and every rating is generated, and the size of each planted effect was set by hand (the synthetic benchmark's defaults, fixed before the first run). They show that the pipeline runs end to end on self-rated labels and what each split does to a label with no signal behind it. They are not a result about DREAMER or about emotion.</li>
+        <li><strong>The synthetic gaps are built in.</strong> The generator plants block, subject and stimulus structure. Those rows show that the harness detects a leak when one exists. They are not evidence about any real dataset.</li>
+        <li><strong>The real-data control is a weak test.</strong> On PhysioNet the untuned baselines sit only a little above chance (the numbers are in the results table). Little signal means little room for inflation to show.</li>
+        <li><strong>The scalp maps are descriptive.</strong> They are sensor-space averages with no correction for testing 64 electrodes, and the decoder pattern comes from one model fit on all subjects.</li>
+        <li><strong>The stimulus control is matched on size, not on content.</strong> It keeps the test trials and the number of training clips fixed. It does not control for which clips remain.</li>
+        <li><strong>The replay is one person.</strong> Chosen before any result was known and shown as it came out. One held-out person is an illustration, and how many people get a decoder that answers one class every time has not been counted.</li>
+        <li><strong>Latency is decode time only</strong>, measured on a laptop at export time. It excludes acquisition, filtering and transport.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Every number on this page is read from <code>reports/</code> or computed from the recordings by <code>scripts/export_ui.py</code>. The page computes no results of its own.</p>
+    <p id="load-error" class="load-error" role="alert" hidden></p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="status" aria-live="off" hidden></div>
+</body>
+</html>

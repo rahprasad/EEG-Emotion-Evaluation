@@ -1,0 +1,20 @@
+# data and generated artifacts: the summaries in reports/*.md are tracked, the rest is rebuilt
+/data/*
+!/data/.gitkeep
+reports/*.png
+reports/*.csv
+!reports/physionet_mi_confusions.png
+!reports/synthetic_confusions.png
+!reports/eegnet_training_*.csv
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# node, editors, OS
+node_modules/
+.DS_Store

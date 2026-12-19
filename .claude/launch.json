@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "report-ui",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["scripts/serve_ui.py", "--port", "4173"],
+      "port": 4173
+    }
+  ]
+}

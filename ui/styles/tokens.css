@@ -1,0 +1,91 @@
+/* Design tokens. Direction: an editorial lab report on warm paper.
+   Serif for headlines and prose, system sans for every chart and figure,
+   mono for code identifiers. No third-party fonts: the page makes no
+   requests outside its own origin. */
+:root {
+  color-scheme: light;
+
+  /* paper and ink */
+  --paper: #f5f0e6;
+  --paper-deep: #ebe4d4;
+  --surface: #fffdf8;            /* chart surface; palettes are validated against this */
+  --ink: #16181d;
+  --ink-2: #4b505c;
+  --ink-3: #777c89;
+  --rule: #d6cdb9;
+  --rule-strong: #16181d;
+
+  /* chart chrome */
+  --grid: #ece6d9;
+  --axis: #c2b9a6;
+
+  /* categorical: the three models (validated all-pairs on --surface) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  /* categorical: the two imagery classes */
+  --class-a: #6a4ce2;
+  --class-b: #f2a600;
+
+  /* split diagram: role, not identity */
+  --train: #b7b0a0;
+  --test: #16181d;
+  --unused: #dcd5c4;
+
+  /* status: only ever with an icon and a label */
+  --status-good: #0aac23;
+  --status-critical: #dc3c3d;
+  --status-good-ink: #006c10;
+  --status-critical-ink: #a3211f;
+
+  /* diverging scale for scalp maps */
+  --div-neg: #1757ac;
+  --div-mid: #efefef;
+  --div-pos: #c8322f;
+
+  /* the hero head: a dark instrument panel, the one dark surface on the page */
+  --night: #0e121c;
+  --night-2: #1c2437;
+  --night-ink: #e9edf6;
+  --pulse-cool: #5aa9ff;
+  --pulse-warm: #ff7a5c;
+
+  /* type */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lede: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  --text-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-h2: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  --text-hero: clamp(2.5rem, 1.1rem + 6.2vw, 5.75rem);
+  --text-figure: clamp(2rem, 1.5rem + 2vw, 3rem);
+
+  /* space: deliberately uneven so sections do not share one rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-section: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+  --gutter: clamp(1rem, 0.4rem + 3vw, 3.5rem);
+  --measure: 62ch;
+  --page-max: 82rem;
+
+  /* shape and depth */
+  --radius-sm: 3px;
+  --radius-md: 8px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 0 rgba(22, 24, 29, 0.06), 0 12px 28px -18px rgba(22, 24, 29, 0.35);
+  --shadow-lift: 0 2px 0 rgba(22, 24, 29, 0.08), 0 28px 50px -26px rgba(22, 24, 29, 0.5);
+
+  /* motion */
+  --duration-fast: 140ms;
+  --duration-normal: 280ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

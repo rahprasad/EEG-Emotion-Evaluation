@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eegeval"
+version = "0.1.0"
+description = "Measures how the train/test split inflates EEG emotion-decoding accuracy: six split protocols with hard leakage guards."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Rahul Prasad" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.0",
+  "scikit-learn>=1.4",
+  "mne>=1.6",
+  "pyriemann>=0.6",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+deep = ["torch>=2.2", "braindecode>=1.0"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+hf = ["zarr>=3.0", "huggingface_hub>=0.24"]   # read and download the Hugging Face copies of FACED and DREAMER
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B905"]     # zip() without strict=: the arrays zipped here are built to the same length two lines up

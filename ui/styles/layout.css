@@ -1,0 +1,128 @@
+/* Page frame, masthead, hero and section bands. */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--gutter);
+  background: color-mix(in oklab, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px) saturate(1.2);
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+}
+.masthead__mark { color: var(--ink-2); white-space: nowrap; }
+.masthead__name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: var(--space-2);
+}
+.masthead__nav {
+  display: flex;
+  gap: var(--space-5);
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.masthead__nav a {
+  text-decoration: none;
+  padding-block: var(--space-1);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--duration-fast) ease;
+}
+.masthead__nav a:hover,
+.masthead__nav a:focus-visible { border-bottom-color: var(--ink); }
+.masthead__date { color: var(--ink-3); white-space: nowrap; }
+
+main, .colophon {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* --- hero: copy left, the head overlapping the section edge on the right --- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-6) clamp(1.5rem, 4vw, 4.5rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 1rem + 6vw, 6rem) var(--space-6);
+}
+.hero__copy { display: grid; gap: var(--space-5); }
+.hero h1 { max-width: 11ch; }
+.lede {
+  max-width: 34rem;
+  font-size: var(--text-lede);
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+.hero__visual {
+  position: relative;
+  margin-bottom: calc(-1 * var(--space-7));   /* pulls the card over the next band's rule */
+  z-index: 2;
+}
+.hero__visual figcaption {
+  margin-top: var(--space-3);
+  max-width: 30rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* --- section bands --- */
+.band {
+  padding-block: var(--space-section) 0;
+  border-top: 1px solid var(--rule-strong);
+  margin-top: var(--space-section);
+}
+.band__head {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 4.5rem);
+  row-gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.band__head .kicker { grid-column: 1; padding-top: 0.6em; }
+.band__head h2 { grid-column: 2; max-width: 18ch; }
+.band__intro {
+  grid-column: 2;
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+.band--limits { padding-bottom: var(--space-6); }
+
+.colophon {
+  margin-top: var(--space-section);
+  padding-block: var(--space-5) var(--space-7);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.load-error {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--status-critical);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@media (max-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero__visual { margin-bottom: 0; max-width: 30rem; }
+  .band__head { grid-template-columns: minmax(0, 1fr); }
+  .band__head .kicker, .band__head h2, .band__intro { grid-column: 1; }
+  .masthead__date { display: none; }
+}
+@media (max-width: 34rem) {
+  .masthead { gap: var(--space-3); }
+  .masthead__mark { font-size: 0; }             /* keep only the wordmark */
+  .masthead__name { font-size: var(--text-sm); margin: 0; }
+  .masthead__nav { gap: var(--space-4); }
+}
